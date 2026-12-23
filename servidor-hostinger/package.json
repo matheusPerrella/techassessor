@@ -1,0 +1,27 @@
+{
+  "name": "controle-financeiro-servidor",
+  "version": "1.0.0",
+  "description": "Controle financeiro — versão para a hospedagem Node.js da Hostinger (MySQL)",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "create-admin": "node scripts/create-admin.js",
+    "verify-audit": "node scripts/verify-audit.js",
+    "rotate-data-key": "node scripts/rotate-data-key.js",
+    "test": "node --env-file=.env.teste scripts/preparar-teste.js && node --env-file=.env.teste --test --test-concurrency=1 test/*.test.js",
+    "audit": "npm audit --omit=dev"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4",
+    "mysql2": "^3.15.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar · Controle financeiro</title>
+<link rel="stylesheet" href="/static/fontes.css">
+<link rel="stylesheet" href="/static/paginas.css">
+<script src="/static/comum.js" defer></script>
+<script src="/static/login.js" defer></script>
+</head>
+<body class="auth"><main class="caixa">
+<div class="topo"><span class="logo" aria-hidden="true">R$</span><div><h1 id="titulo">Entrar</h1><p class="sub" id="sub">Use seu usuário ou e-mail e sua senha.</p></div></div>
+<p class="aviso" id="aviso" role="status" hidden></p>
+<form id="f-entrar" novalidate>
+<div class="f"><label for="login">Usuário ou e-mail</label><input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+<div class="f"><label for="senha">Senha</label><div class="pw"><input id="senha" name="senha" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" required ><button type="button" class="pwv" aria-label="Mostrar senha" aria-pressed="false">Ver</button></div></div>
+<p class="err" role="alert"></p>
+<div class="bt"><button class="btn pri" type="submit">Entrar</button></div>
+</form>
+<form id="f-2fa" novalidate hidden>
+<p class="sub">Abra o app autenticador no celular e digite o código de 6 números da conta “Controle financeiro”.</p>
+<div class="f"><label for="codigo">Código de verificação</label><input id="codigo" name="codigo" type="text" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" spellcheck="false" maxlength="20" class="codigo" required></div>
+<p class="hint">Sem o celular? Digite um dos códigos de recuperação que você guardou.</p>
+<p class="err" role="alert"></p>
+<div class="bt"><button class="btn pri" type="submit">Confirmar</button></div>
+<div class="links"><button type="button" class="lnk" id="voltar">Entrar com outra conta</button></div>
+</form>
+<div class="links" id="links"><a href="/esqueci">Esqueci a senha</a><a href="/cadastro" id="lk-cad" hidden>Criar conta</a></div>
+</main></body></html>

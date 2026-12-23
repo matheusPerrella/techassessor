@@ -1,0 +1,44 @@
+name: seguranca
+on:
+  push: {branches: [main]}
+  pull_request:
+  schedule: [{cron: "17 9 * * 1"}]
+permissions: {contents: read}
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_PASSWORD: devsuper}
+        ports: ["5433:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    defaults: {run: {working-directory: server}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: server/package-lock.json}
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=moderate
+      # banco descartável do CI: estas senhas só valem dentro do contêiner de teste
+      - name: papéis do banco de teste
+        run: |
+          PGPASSWORD=devsuper psql -h 127.0.0.1 -p 5433 -U postgres -c "CREATE ROLE cf_owner LOGIN PASSWORD 'dev_owner'; CREATE ROLE cf_app LOGIN PASSWORD 'dev_app'; CREATE ROLE cf_backup LOGIN PASSWORD 'dev_backup'; GRANT pg_read_all_data TO cf_backup;"
+      - name: testes de segurança
+        run: |
+          cat > .env.teste <<EOT
+          NODE_ENV=test
+          APP_ORIGIN=http://localhost:3999
+          DATABASE_URL=postgres://cf_app:dev_app@127.0.0.1:5433/financas_teste
+          MIGRATE_DATABASE_URL=postgres://cf_owner:dev_owner@127.0.0.1:5433/financas_teste
+          TEST_SUPER_URL=postgres://postgres:devsuper@127.0.0.1:5433/postgres
+          DATA_ENCRYPTION_KEYS=k1:$(openssl rand -base64 32),k2:$(openssl rand -base64 32)
+          DATA_ENCRYPTION_KEY_ID=k1
+          ALLOW_SIGNUP=true
+          TRUST_PROXY=1
+          MAIL_OUTBOX_DIR=var/outbox-teste
+          QUOTES_DAILY_LIMIT=12
+          LOG_LEVEL=erro
+          TEST_BACKUP_PASSWORD=dev_backup
+          EOT
+          npm test

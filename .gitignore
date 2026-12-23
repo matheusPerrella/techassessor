@@ -1,0 +1,21 @@
+# segredos e dados: nunca vão para o git
+.env
+.env.*
+!.env.example
+!.env.teste.example
+*.pem
+*.key
+chave-privada*.txt
+backups/
+*.dump
+*.dump.age
+*.sql
+*.sql.gz
+# gerados
+node_modules/
+server/var/
+*.log
+.DS_Store
+__pycache__/
+*.bak*
+backup*.json

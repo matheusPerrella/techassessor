@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração · Controle financeiro</title>
+<link rel="stylesheet" href="/static/fontes.css">
+<link rel="stylesheet" href="/static/paginas.css">
+<script src="/static/comum.js" defer></script>
+<script src="/static/admin.js" defer></script>
+</head>
+<body><div class="pagina">
+<header class="cab"><span class="logo" aria-hidden="true">R$</span><div><h1>Painel administrativo</h1><p class="sub" id="quem"></p></div>
+<nav class="acoes"><a class="btn" href="/app">Ir para o controle</a><a class="btn" href="/conta">Sua conta</a><button class="btn" type="button" id="sair">Sair</button></nav></header>
+<div class="abas" role="tablist" id="abas">
+<button role="tab" aria-selected="true" data-aba="saude">Saúde do sistema</button><button role="tab" aria-selected="false" data-aba="usuarios">Usuários</button><button role="tab" aria-selected="false" data-aba="logs">Registro de ações</button><button role="tab" aria-selected="false" data-aba="falhas">Falhas</button><button role="tab" aria-selected="false" data-aba="alertas">Alertas</button><button role="tab" aria-selected="false" data-aba="manut">Manutenção</button>
+</div>
+<main id="conteudo" role="tabpanel"></main>
+</div>
+<dialog id="dlg"><form method="dialog" id="dlg-f" novalidate><h2 id="dlg-t"></h2><p class="sub" id="dlg-s"></p><div id="dlg-c"></div><p class="err" role="alert"></p><div class="bt"><button class="btn" type="button" id="dlg-x">Cancelar</button><button class="btn pri" type="submit" id="dlg-ok">Confirmar</button></div></form></dialog>
+</body></html>

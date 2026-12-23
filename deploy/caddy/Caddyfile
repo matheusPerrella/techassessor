@@ -1,0 +1,20 @@
+# Caddy: HTTPS automático (Let's Encrypt) e redirecionamento de HTTP para HTTPS.
+# Só responde ao domínio configurado; os headers de segurança vêm do app.
+{
+	email {$ACME_EMAIL}
+	admin off
+}
+
+{$DOMINIO} {
+	encode zstd gzip
+	# limite de tamanho do pedido antes de chegar no app
+	request_body {
+		max_size 26MB
+	}
+	header -Server
+	reverse_proxy app:3000
+	log {
+		output stdout
+		format json
+	}
+}

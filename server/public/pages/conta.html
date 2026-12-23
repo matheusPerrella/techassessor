@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sua conta · Controle financeiro</title>
+<link rel="stylesheet" href="/static/fontes.css">
+<link rel="stylesheet" href="/static/paginas.css">
+<script src="/static/comum.js" defer></script>
+<script src="/static/conta.js" defer></script>
+</head>
+<body><div class="pagina">
+<header class="cab"><span class="logo" aria-hidden="true" id="ini">R$</span><div><h1>Sua conta</h1><p class="sub" id="quem"></p></div>
+<nav class="acoes"><a class="btn" href="/app" id="lk-app">Voltar ao controle</a><a class="btn" href="/admin" id="lk-admin" hidden>Painel administrativo</a><button class="btn" type="button" id="sair">Sair</button></nav></header>
+<p class="aviso" id="obrig" hidden>Como administrador, você precisa ativar a verificação em duas etapas antes de continuar. Leva um minuto: tenha o celular por perto.</p>
+<section class="sec" id="s-2fa"><h2>Verificação em duas etapas</h2><p class="sub">Além da senha, pede um código do app autenticador do celular (Google Authenticator, Microsoft Authenticator ou similar) ao entrar.</p><div id="c-2fa"></div></section>
+<section class="sec" id="s-dados"><h2>Seus dados</h2><div id="c-dados"></div></section>
+<section class="sec" id="s-senha"><h2>Senha</h2><p class="sub">Ao trocar a senha, as outras sessões abertas são encerradas.</p>
+<form id="f-senha" novalidate>
+<div class="f"><label for="s-atual">Senha atual</label><div class="pw"><input id="s-atual" type="password" autocomplete="current-password" maxlength="200" required><button type="button" class="pwv" aria-label="Mostrar senha">Ver</button></div></div>
+<div class="f"><label for="s-nova">Nova senha</label><div class="pw"><input id="s-nova" type="password" autocomplete="new-password" maxlength="128" required><button type="button" class="pwv" aria-label="Mostrar senha">Ver</button></div></div>
+<p class="hint">Pelo menos 12 caracteres.</p>
+<div class="f"><label for="s-nova2">Repita a nova senha</label><div class="pw"><input id="s-nova2" type="password" autocomplete="new-password" maxlength="128" required><button type="button" class="pwv" aria-label="Mostrar senha">Ver</button></div></div>
+<p class="err" role="alert"></p><div class="bt"><button class="btn pri" type="submit">Trocar senha</button></div></form></section>
+<section class="sec" id="s-sess"><h2>Onde sua conta está aberta</h2><p class="sub">Se não reconhecer algum acesso, encerre e troque a senha.</p><ul class="lista-sess" id="sess"></ul>
+<div class="bt"><button class="btn" type="button" id="outras">Encerrar todas as outras</button></div></section>
+<section class="sec" id="s-exp"><h2>Cópia dos seus dados</h2><p class="sub">Baixa um arquivo com tudo o que você lançou. Guarde num lugar seguro: ele não é criptografado.</p>
+<div class="bt"><button class="btn" type="button" id="exportar">Baixar cópia dos meus dados</button></div></section>
+</div>
+<dialog id="dlg"><form method="dialog" id="dlg-f" novalidate><h2 id="dlg-t"></h2><p class="sub" id="dlg-s"></p><div id="dlg-c"></div><p class="err" role="alert"></p><div class="bt"><button class="btn" value="cancelar" type="button" id="dlg-x">Cancelar</button><button class="btn pri" type="submit" id="dlg-ok">Confirmar</button></div></form></dialog>
+</body></html>

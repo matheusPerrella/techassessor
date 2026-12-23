@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Esqueci a senha · Controle financeiro</title>
+<link rel="stylesheet" href="/static/fontes.css">
+<link rel="stylesheet" href="/static/paginas.css">
+<script src="/static/comum.js" defer></script>
+<script src="/static/esqueci.js" defer></script>
+</head>
+<body class="auth"><main class="caixa">
+<div class="topo"><span class="logo" aria-hidden="true">R$</span><div><h1 id="titulo">Esqueci a senha</h1><p class="sub" id="sub">Digite o e-mail da sua conta. Vamos mandar um link para você criar uma senha nova.</p></div></div>
+<form id="f" novalidate>
+<div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<p class="err" role="alert"></p>
+<div class="bt"><button class="btn pri" type="submit">Enviar link</button></div>
+</form>
+<p class="aviso bom" id="pronto" role="status" hidden></p>
+<div class="links"><a href="/login">Voltar para entrar</a></div>
+</main></body></html>

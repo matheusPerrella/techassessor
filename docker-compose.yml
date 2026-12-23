@@ -1,0 +1,118 @@
+# Produção: docker compose up -d --build
+# O banco e o backup ficam numa rede interna, sem porta aberta para a internet.
+name: controle-financeiro
+
+x-endurecido: &endurecido
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+
+services:
+  db:
+    <<: *endurecido
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: financas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPER_PASSWORD:?defina no .env}
+      CF_OWNER_PASSWORD: ${CF_OWNER_PASSWORD:?defina no .env}
+      CF_APP_PASSWORD: ${CF_APP_PASSWORD:?defina no .env}
+      CF_BACKUP_PASSWORD: ${CF_BACKUP_PASSWORD:?defina no .env}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./deploy/postgres/01-papeis.sh:/docker-entrypoint-initdb.d/01-papeis.sh:ro
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d financas"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: ./server
+    command: ["node", "scripts/migrate.js"]
+    restart: "no"
+    environment:
+      MIGRATE_DATABASE_URL: postgres://cf_owner:${CF_OWNER_PASSWORD}@db:5432/financas
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [interna]
+
+  app:
+    <<: *endurecido
+    build: ./server
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TRUST_PROXY: "1"
+      APP_ORIGIN: https://${DOMINIO:?defina no .env}
+      DATABASE_URL: postgres://cf_app:${CF_APP_PASSWORD}@db:5432/financas
+      DATA_ENCRYPTION_KEYS: ${DATA_ENCRYPTION_KEYS:?defina no .env}
+      DATA_ENCRYPTION_KEY_ID: ${DATA_ENCRYPTION_KEY_ID:?defina no .env}
+      SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-30}
+      SESSION_MAX_HOURS: ${SESSION_MAX_HOURS:-12}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      BRAPI_TOKEN: ${BRAPI_TOKEN:-}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+      QUOTES_DAILY_LIMIT: ${QUOTES_DAILY_LIMIT:-500}
+      ALERT_EMAIL: ${ALERT_EMAIL:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      CHECK_PWNED_PASSWORDS: ${CHECK_PWNED_PASSWORDS:-true}
+      BACKUP_MAX_AGE_HOURS: ${BACKUP_MAX_AGE_HOURS:-26}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [interna, saida]
+
+  caddy:
+    <<: *endurecido
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMINIO: ${DOMINIO}
+      ACME_EMAIL: ${ACME_EMAIL:?defina no .env}
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    networks: [saida]
+
+  backup:
+    <<: *endurecido
+    build: ./deploy/backup
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: db
+      PGDATABASE: financas
+      PGUSER: cf_backup
+      PGPASSWORD: ${CF_BACKUP_PASSWORD}
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:?defina no .env (chave pública age1...)}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      BACKUP_HOUR: ${BACKUP_HOUR:-3}
+    volumes:
+      - ./backups:/backups
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [interna]
+
+networks:
+  interna: {internal: true}   # sem acesso à internet
+  saida: {}                   # o app usa para falar com SMTP e APIs de cotação; o Caddy, para receber os acessos
+
+volumes:
+  dbdata:
+  caddy_data:
+  caddy_config:

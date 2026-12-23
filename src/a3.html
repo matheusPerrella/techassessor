@@ -1,0 +1,275 @@
+
+<style>
+@media(max-width:640px){.tw .stack tr{padding-inline:20px}}
+.prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:99px}.prog.w i{background:var(--warn)}.prog.o i{background:var(--neg)}
+.pp{display:grid;gap:4px;min-width:120px}
+.pbar{margin:6px 0 -4px}.pbar .tools{margin:0}.srt{display:inline-flex;align-items:center;gap:8px;font-size:calc(14px*var(--fz));font-weight:600;color:var(--mut)}.srt select{min-height:38px;max-width:none;width:auto}
+.pcs{display:grid;gap:18px}.pch{display:flex;align-items:center;gap:12px;min-width:0}.pch h2{margin:0}.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.pst{display:flex;flex-wrap:wrap;gap:8px 28px;margin:-4px 0 16px}.pst div{display:grid}.pst small{color:var(--mut)}.pst b{font-size:calc(18px*var(--fz))}
+th.so{padding:0}th.so button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:10px 12px;cursor:pointer;min-height:40px}th.so.num button{justify-content:flex-end}th.so button:hover,th.so[aria-sort] button{color:var(--ink)}th.so button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}th.so .ic{width:15px;height:15px;opacity:.55}th.so[aria-sort] .ic{opacity:1;color:var(--acct)}
+.lnk.dt{min-height:30px;padding:0;gap:6px;font-variant-numeric:tabular-nums}.lnk.dt .ic{width:15px;height:15px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:calc(14px*var(--fz));color:var(--mut);margin:-6px 0 4px}.leg span{display:inline-flex;align-items:center;gap:6px}
+.cols .stk{display:flex;flex-direction:column-reverse;gap:2px;width:100%;max-width:46px;margin:4px 0;border-radius:6px 6px 2px 2px;overflow:hidden;min-height:2px}.cols .stk i{margin:0;max-width:none;border-radius:0;min-height:0;flex-basis:0}
+</style>
+<section id="fixos" class="page" hidden>
+<div class="kpis" id="fk" data-blk="kpis"></div>
+<div class="panel" data-blk="lista"><div class="ph"><h2>Suas assinaturas</h2><button class="btn" data-nf="a"><svg class="ic"><use href="#i-plus"/></svg>Assinatura</button></div><div class="tw"><table class="stack" id="fc"><thead><tr><th>Descrição</th><th>Pagamento</th><th>Dia</th><th>Período</th><th class="num">Valor</th><th></th></tr></thead><tbody></tbody></table></div></div>
+<p class="cap" data-blk="nota" style="margin:0">Streaming, nuvem, aplicativos e clubes. Cada assinatura entra sozinha todo mês. Use “Pular mês” quando um mês não for cobrado. Salário e outras contas fixas ficam em Receitas e Despesas.</p>
+</section>
+
+<section id="parcelas" class="page" hidden>
+<div class="chips" id="pcc" data-blk="filtro" role="group" aria-label="Escolher cartão"></div>
+<div class="kpis" id="pk" data-blk="kpis"></div>
+<div class="panel" data-blk="grafico"><div class="ph"><h2 id="p12t">Parcelas a pagar nos próximos 12 meses</h2><div class="gro" id="pcopt"></div></div><p class="mut sm gsub" id="plv"></p><div class="leg" id="pleg"></div><div id="p12w"><svg id="p12" role="img" aria-label="Gráfico das parcelas a pagar por mês"></svg></div></div>
+<div class="ph pbar" data-blk="compras"><h2>Compras parceladas por cartão</h2><div class="tools"><div class="chips" id="pchips"><button data-f="ativas" aria-pressed="true">Em andamento</button><button data-f="fim" aria-pressed="false">Quitadas</button><button data-f="todas" aria-pressed="false">Todas</button></div><label class="srt"><span>Ordenar por</span><select id="psort"></select></label></div></div>
+<div id="pcards" class="pcs" data-blk="compras"></div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.cdh{display:flex;align-items:center;gap:12px}.cdh h3{font-size:calc(18px*var(--fz));margin-inline-end:auto}.cdi.lg{background:#fff;border:1px solid var(--line);padding:2px;overflow:hidden}.cdi.lg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.cdi{width:44px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acct));flex:none;display:grid;place-items:center;color:#fff;font:800 calc(11px*var(--fz))/1 inherit;letter-spacing:.03em;flex:none}
+.cd .vv{font-size:calc(clamp(30px,3.4vw,38px)*var(--fz));font-weight:800;line-height:1.1}
+.px{display:flex;align-items:flex-end;gap:6px}.pxw{display:flex;align-items:flex-end;gap:2px}.pxw>.ib{width:34px;height:40px;margin-bottom:14px}.pxw>.ib:disabled{opacity:.3;cursor:default;background:none}.pxw .px{flex:1;min-width:0}.px button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:8px;min-width:0}.px button:hover i{background:color-mix(in srgb,var(--acc) 45%,var(--accs))}.px button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.px .mn span:last-child{text-decoration:underline;text-underline-offset:3px}.px div,.px button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:96px;font-size:calc(13px*var(--fz));color:var(--mut)}.px i{display:block;width:100%;background:var(--accs);min-height:2px;margin:2px 0;border-radius:4px}.px .on{color:var(--ink);font-weight:700}.px .on i{background:var(--acc)}
+details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:800;font-size:calc(20px*var(--fz));line-height:1;color:var(--acct)}details[open]>summary::after{content:"−"}
+.cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.f{display:grid;gap:4px;margin:12px 0}.f>label,.f .lb,.f>span:first-child{font-size:calc(14px*var(--fz));font-weight:600}.hint{font-size:calc(13px*var(--fz));color:var(--mut)}.err{color:var(--neg);font-weight:600;min-height:1.4em;margin-top:6px}
+</style>
+<section id="cartoes" class="page" hidden>
+<div class="kpis" id="ck" data-blk="kpis"></div>
+<div class="panel" id="cgp" data-blk="grafico"><div class="ph"><h2>Faturas por mês</h2><div class="gro" id="cgopt"></div></div><p class="mut sm gsub">Meses futuros aparecem claros: são as parcelas e os fixos que já vão cair.</p><div class="leg" id="cgleg"></div><div id="cgw"><svg id="cgr" role="img" aria-label="Gráfico das faturas por mês"></svg></div></div>
+<div class="cgrid" id="cards" data-blk="faturas"></div>
+<div data-blk="acoes" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="impfat"><svg class="ic"><use href="#i-download"/></svg>Importar fatura</button><button class="btn" id="ncard"><svg class="ic"><use href="#i-plus"/></svg>Cartão</button></div>
+</section>
+
+<style>
+.ob .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ob .r:last-child{border-bottom:0}.ob .r small{display:block;margin-top:4px;color:var(--mut)}
+@media(max-width:600px){.ob .r{grid-template-columns:minmax(0,1fr) auto}.ob .r>div:nth-child(2){grid-column:1/-1;grid-row:2}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}.meta .v{font-size:calc(28px*var(--fz));font-weight:800}
+.meta ul{list-style:none;padding:0;margin:4px 0 0}.meta li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fz))}
+</style>
+<section id="orcamento" class="page" hidden>
+<div class="kpis" id="okp" data-blk="kpis"></div>
+<div class="panel" data-blk="limites"><div class="ph"><h2 id="ot">Limites do mês</h2></div><div class="ob" id="orc"></div></div>
+</section>
+
+<section id="metas" class="page" hidden>
+<div class="kpis" id="mk" data-blk="kpis"></div>
+<div class="mgrid" id="metasl" data-blk="metas"></div>
+</section>
+
+<style>
+.qb{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}.qb>div{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}#lst,#wst{flex:1 1 220px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none;vertical-align:middle;margin-right:4px}.dot.on{background:var(--acc);box-shadow:0 0 0 4px var(--accs)}
+.src{font-size:calc(13px*var(--fz));color:var(--mut);margin-top:10px}.src a{margin-inline-end:12px}
+.al{display:flex;height:40px;border-radius:10px;overflow:hidden;background:var(--soft)}.al div{display:flex;align-items:center;padding-inline:12px;color:#04233f;font-weight:700;white-space:nowrap;overflow:hidden}
+.alt{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:calc(15px*var(--fz));margin-top:8px}
+</style>
+<section id="investimentos" class="page" hidden>
+<div class="hero" data-blk="hero"><h2 class="big" id="ih">Seus investimentos</h2><p class="sub" id="isub"></p></div>
+<div class="kpis" id="ikpis" data-blk="kpis"></div>
+<div class="panel" id="crip" data-blk="cripto"><div class="ph"><h2>Cripto ao vivo</h2><span class="mut sm"><span class="dot" id="ldot"></span> <span id="lst"></span></span></div><div class="crq" id="crq"></div><div class="bt" id="lonw"><button class="btn pri" id="lon" hidden>Ligar cotações ao vivo</button></div></div>
+<div class="panel" id="merc" data-blk="mercado"><div class="ph"><h2>Mercado hoje</h2><div class="bt" style="margin:0"><button class="btn" id="wq" hidden><svg class="ic"><use href="#i-repeat"/></svg>Atualizar</button><button class="lnk" id="wstop" hidden>Cancelar</button></div></div>
+<div class="crq" id="idx"></div><p class="mut sm" id="wst" style="margin-top:10px"></p><div class="bpn" id="bpn" hidden></div>
+<div class="blk"><div class="blkh"><div><b>Ações que você acompanha</b><small>Coloque as ações, fundos imobiliários ou ETFs da B3 que quer seguir, mesmo sem ter na carteira.</small></div></div><ul class="cdl" id="acl"></ul><form class="addc addw" id="acf"><input placeholder="Código, ex.: PETR4" aria-label="Código da ação" maxlength="7" autocapitalize="characters" spellcheck="false"><button class="btn">Acompanhar</button></form><p class="err" id="acerr" role="alert"></p></div>
+<p class="src" id="srcs"></p></div>
+<div class="panel" id="allocp" data-blk="divisao"><div class="ph"><h2>Divisão da carteira</h2></div><div id="alloc"></div></div>
+<div class="panel" data-blk="posicoes"><div class="ph"><h2>Posições</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="nvenda">Registrar venda</button><button class="btn pri" id="ncompra"><svg class="ic"><use href="#i-plus"/></svg>Compra</button></div></div>
+<div class="tw"><table class="stack" id="ptab"><thead><tr><th>Ativo</th><th class="num">Quantidade</th><th class="num">Preço médio</th><th class="num">Cotação</th><th class="num">Valor atual</th><th class="num">Resultado</th><th class="num">No dia</th></tr></thead><tbody></tbody></table></div></div>
+<div class="panel" data-blk="planejadas"><div class="ph"><h2>Compras planejadas</h2><button class="btn" id="nplan"><svg class="ic"><use href="#i-plus"/></svg>Compra planejada</button></div><p class="mut" style="margin:-4px 0 12px;font-size:calc(14px*var(--fz))">Anote o que pretende comprar e o preço-alvo. Quando comprar, toque em “Comprei” e a compra entra na posição.</p>
+<div class="tw"><table class="stack" id="pltab"><thead><tr><th>Ativo</th><th class="num">Quantidade</th><th class="num">Preço-alvo</th><th class="num">Cotação</th><th class="num">Custo estimado</th><th></th></tr></thead><tbody></tbody></table></div></div>
+<div class="panel" data-blk="historico"><details><summary>Histórico de operações</summary><div class="tw" style="margin-top:8px"><table class="stack" id="otab"><thead><tr><th>Data</th><th>Ativo</th><th>Operação</th><th class="num">Quantidade</th><th class="num">Preço</th><th class="num">Total</th><th></th></tr></thead><tbody></tbody></table></div></details></div>
+</section>
+
+<style>
+.cl{display:flex;flex-wrap:wrap;gap:8px}.cl span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:calc(14px*var(--fz));font-weight:600;background:var(--soft)}.cl span.d{padding-right:12px}.cl button{border:0;background:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--mut);cursor:pointer}.cl button:hover{background:var(--negs);color:var(--neg)}.cl .ic{width:16px;height:16px}
+.addc{display:flex;gap:8px;margin-top:14px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.cfm{gap:28px}.cfm h3{font-size:calc(16px*var(--fz))}
+
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.pal button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:600}.pal button[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.pal i{width:26px;height:26px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a1) 50%,var(--a2) 50%);border:1px solid #0002}.pal small{display:block;color:var(--mut);font-weight:500}
+.pvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.pvb{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink)}.pvb.l{color-scheme:light}.pvb.d{color-scheme:dark}
+.pvt{font-size:calc(12px*var(--fz));font-weight:700;color:var(--mut);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}.pvx{display:grid;grid-template-columns:92px 1fr;min-height:170px}.pva{background:var(--side);border-right:1px solid var(--line);padding:10px 8px;display:grid;gap:5px;align-content:start}.pva b{width:22px;height:22px;border-radius:6px;background:var(--acc);margin-bottom:6px;display:block}.pva span{height:20px;border-radius:6px;display:flex;align-items:center;padding:0 6px;font-size:calc(10px*var(--fz));font-weight:600;color:var(--ink)}.pva span.on{background:var(--accs);color:var(--acct)}
+.pvm{padding:10px 12px;display:grid;gap:8px;align-content:start}.pvk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}.pvk small{font-size:calc(10px*var(--fz));color:var(--mut);display:block}.pvk b{font-size:calc(17px*var(--fz));color:var(--acct)}.pvg{display:flex;align-items:flex-end;gap:5px;height:44px}.pvg i{flex:1;border-radius:3px 3px 1px 1px;background:var(--c1)}.pvg i:nth-child(even){background:var(--c2)}.pvr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pvr .pbn{font-size:calc(11px*var(--fz));font-weight:700;padding:5px 10px;border-radius:8px;background:var(--acc);color:var(--acc-ink)}.pvr .tag{font-size:calc(10px*var(--fz))}
+.tm.lg{max-width:460px}.tm.lg button{min-height:46px;font-size:calc(15px*var(--fz));flex:1 0 auto;white-space:nowrap;padding:0 12px}
+#dlg.wide{width:min(900px,calc(100vw - 24px));max-width:none}.gro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.gsub{margin:-6px 0 10px}
+.grs{flex-wrap:wrap}.grs button{padding:6px 12px;min-height:34px;font-size:calc(14px*var(--fz));white-space:nowrap}
+.grp select{min-height:40px;font-size:calc(14px*var(--fz));padding:4px 10px}
+#chleg,#cgleg{margin-bottom:6px}
+.segb{display:flex;gap:2px;height:38px;border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.segb i{display:grid;place-items:center;min-width:4px;color:#fff;font-style:normal;font-size:calc(13px*var(--fz));font-weight:700}
+.segb i span{text-shadow:0 1px 2px #0006}
+.segl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.segl li{display:grid;grid-template-columns:14px 1fr auto 48px;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid var(--line)}
+.segl li:last-child{border-bottom:0}
+.segl b{font-variant-numeric:tabular-nums}.segl small{color:var(--mut);text-align:end;font-variant-numeric:tabular-nums}
+.segl .sw,.leg .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.lyh{display:none!important}
+@media(min-width:1000px){.page.c2{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}.page.c2>:not(.panel){grid-column:1/-1}}
+.lwt .page{max-width:none}
+.cmp .page{gap:12px;padding-top:16px}.cmp .panel,.cmp .cd,.cmp .meta,.cmp .in{padding:14px 16px}.cmp .kp{padding:12px 14px}.cmp .kpis,.cmp .g2,.cmp .cgrid,.cmp .mgrid,.cmp .ins{gap:10px}.cmp td,.cmp th{padding-block:7px}.cmp .ftab td{height:44px}.cmp .ph{margin-bottom:8px}
+.qds .panel,.qds .kp,.qds .cd,.qds .meta,.qds .in{border-color:transparent;box-shadow:0 1px 2px #0000000f,0 6px 20px #0000000f}
+.qdp .panel,.qdp .kp,.qdp .cd,.qdp .meta,.qdp .in{border-color:transparent;background:var(--soft)}
+.rq .panel,.rq .kp,.rq .cd,.rq .meta,.rq .in{border-radius:6px}.rq .btn,.rq .seg2,.rq .tm{border-radius:6px}
+.hbu{position:relative}.hbu:disabled{opacity:.4;cursor:default}
+.hbn{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-size:calc(11px*var(--fz));font-weight:800;line-height:17px;text-align:center}
+.kbh{margin:4px 10px 6px;font-size:calc(13px*var(--fz));color:var(--mut);font-weight:600}
+.kbi small{display:block;font-size:calc(12px*var(--fz));color:var(--mut);font-weight:500;margin-top:2px}
+.kbi>span{white-space:normal;line-height:1.25;padding-block:6px}
+#desfm{max-width:min(380px,calc(100vw - 16px))}
+.lyd{padding:22px 24px}.lyh3{font-size:calc(15px*var(--fz));margin:16px 0 8px}.lyp{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}.row:has(.lyp){flex-wrap:wrap}.rc:has(.lyp){flex:1 1 100%;min-width:0}.lyp .acb{min-height:36px}
+.lyd .tm button{flex:1;min-height:44px}
+.lyt{display:grid;gap:8px}.lyt .tm{flex-wrap:wrap}
+@media(max-width:640px){#pers{display:none}.gro{margin-inline-start:0;width:100%}claude-header{gap:8px 4px}claude-header .ib{width:38px;height:40px}#pt{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline-end:4px}}
+.kb{display:inline-flex;position:relative}
+.kbb{width:38px;height:38px;min-height:0;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:none;color:var(--mut);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.kbb .ic{width:20px;height:20px}
+.kbb:hover,.kbb[aria-expanded=true]{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.kbb:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.kbm{position:fixed;z-index:80;min-width:200px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px #0000002e;display:flex;flex-direction:column;gap:2px}
+.kbm[hidden]{display:none}
+.kbi{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:calc(15px*var(--fz));font-weight:500;text-align:start;cursor:pointer;white-space:nowrap}
+.kbi .ic{width:17px;height:17px;flex:none;color:var(--mut)}
+.kbi:hover,.kbi:focus-visible{background:var(--soft);outline:none}
+.kbi.n,.kbi.n .ic{color:var(--neg)}
+.kbi.n:hover,.kbi.n:focus-visible{background:color-mix(in srgb,var(--neg) 10%,var(--card))}
+td.kc{width:56px;padding-block:6px;padding-inline:4px 8px;text-align:end;white-space:nowrap}
+tr.kbon>td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.ftab{table-layout:fixed}
+.ftab col.c1{width:76px}.ftab col.c3{width:124px}.ftab col.c4{width:56px}
+.ftab th{padding:10px 12px;white-space:nowrap}
+.ftab td{height:54px;padding-block:6px}
+.ftab th.num,.ftab td.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ftab td.fdt{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.dsc{display:flex;align-items:center;gap:8px;min-width:0}
+.dsc .dt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dsc .tag{flex:none}
+@media(max-width:640px){.ftab td.num{text-align:start}.ftab{table-layout:auto}.ftab colgroup{display:none}.ftab td{height:auto}.dsc{flex-wrap:wrap}.dsc .dt{white-space:normal}.stack tr{position:relative}.stack td.kc{position:absolute;top:8px;right:10px;width:auto;padding:0}.stack td.kc::before{display:none}}
+.ac{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.cdl .ac,.pfa{justify-content:flex-start}@media(max-width:640px){.stack .ac{justify-content:flex-start}}
+.acb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-size:calc(14px*var(--fz));font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.acb .ic{width:15px;height:15px;flex:none;color:var(--acct)}
+.acb:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.acb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acb:disabled{opacity:.5;cursor:not-allowed}
+.acb.n .ic{color:var(--neg)}
+.acb.n:hover{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 9%,var(--card));color:var(--neg)}
+.acb.p{background:color-mix(in srgb,var(--acc) 13%,var(--card));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--acct)}
+.acb.p:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.acb.p:hover .ic{color:inherit}
+td .acb{min-height:32px;padding:0 10px;font-size:calc(13.5px*var(--fz))}td .ac{flex-wrap:nowrap}@media(max-width:640px){.stack td .ac{flex-wrap:wrap}}
+.pfa{margin-inline-start:auto}.prof{flex-wrap:wrap}
+.av{overflow:hidden}
+.bpn{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:calc(15px*var(--fz))}.bpn p{margin:0}
+.imt tr.off td{opacity:.5}.imt select{min-height:36px;font-size:calc(14px*var(--fz));padding:4px 8px;max-width:200px}.imt input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}.flt input{max-width:240px;min-height:40px}.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft)}.seg2 button{border:0;background:none;padding:7px 14px;border-radius:8px;font-weight:600;color:var(--mut);cursor:pointer;min-height:36px}.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}.fg{margin-bottom:6px}.flh{font-size:calc(13px*var(--fz));font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}.pgr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px}.pgn{min-width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-weight:600;cursor:pointer;color:var(--ink)}.pgn[aria-current=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.pgr .ib:disabled{opacity:.3}.pgr span{margin-inline-start:6px}
+.idc .crp{font-size:calc(22px*var(--fz))}.cdl .tk{font:800 calc(14px*var(--fz))/1 inherit;padding:8px 10px;border-radius:8px;background:var(--soft);min-width:64px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cfw{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}.cfn{position:sticky;top:88px;display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.cfn button{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:600;text-align:left;cursor:pointer}.cfn button:hover{background:var(--soft)}.cfn button[aria-current=true]{background:var(--accs);color:var(--acct)}.cfn .ic{width:19px;height:19px;flex:none}
+.cfb{min-width:0}.cfh{margin-bottom:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}.cfh h2{font-size:calc(22px*var(--fz))}.cfh p{color:var(--mut);margin-top:4px;font-size:calc(15px*var(--fz))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.rt{min-width:0}.rt b,.blk b{display:block;font-size:calc(16px*var(--fz))}.rt small,.blk small{display:block;color:var(--mut);font-size:calc(14px*var(--fz));margin-top:2px}.rc{flex:none;display:flex;align-items:center;gap:8px}.rc select{min-width:220px}.rgw{display:flex;align-items:center;gap:12px}.rgw input{width:200px}.rgw b{min-width:64px;text-align:right}
+.blk{padding:16px 0}.blk>.pal,.blk>.pvs{margin-top:12px}.blkh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.ord .tg,.row .tg,.tg{appearance:none;-webkit-appearance:none;width:52px;height:30px;min-height:0;border-radius:999px;background:var(--line);border:0;position:relative;cursor:pointer;transition:background .2s;flex:none;padding:0;margin:0}.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}.tg:checked{background:var(--acc)}.tg:checked::after{transform:translateX(22px)}.tg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.tg:disabled{opacity:.4;cursor:default}
+.prof{display:flex;align-items:center;gap:14px;padding:16px 0 8px}.av{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:800 calc(21px*var(--fz))/1 inherit;flex:none}.prof b{font-size:calc(19px*var(--fz));display:block}.prof small{color:var(--mut)}
+.ord{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ord li{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 12px 4px 4px;border-bottom:1px solid var(--line);background:var(--card)}.ord li:last-child{border-bottom:0}.ord .nm{flex:1;font-weight:600}.ord li.off .nm{color:var(--mut);text-decoration:line-through}.ord .n{width:22px;color:var(--mut);font-size:calc(13px*var(--fz));text-align:center;flex:none}
+.grip{width:40px;height:44px;border:0;background:none;color:var(--mut);border-radius:8px;display:grid;place-items:center;cursor:grab;touch-action:none;flex:none}.grip:hover{background:var(--soft);color:var(--ink)}.grip:focus-visible{outline:3px solid var(--acc);outline-offset:-2px}.ord li.drag{box-shadow:0 12px 30px #0003;border:1px solid var(--acc);border-radius:12px;opacity:.97;list-style:none;margin:0}.ord li.drop{background:var(--accs);border:2px dashed var(--acc);border-radius:10px;min-height:0}html.dragging,html.dragging *{cursor:grabbing!important;user-select:none}
+.cdl{list-style:none;padding:0;margin:8px 0 0}.cdl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.cdl li>div{flex:1;min-width:160px}.cdl small{display:block;color:var(--mut)}
+.bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.bkg button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;text-align:left;cursor:pointer}.bkg button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:var(--accs)}.bkg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bki{width:34px;height:24px;border-radius:6px;display:grid;place-items:center;font:800 calc(10px*var(--fz))/1 inherit;letter-spacing:.02em;flex:none;box-shadow:inset 0 0 0 1px #0001}
+.wzd{display:grid;gap:10px;margin-top:10px}.wzd .wr{display:grid;grid-template-columns:auto 1fr 90px 90px;gap:10px;align-items:center}.wzd .wr input{min-width:0}.wzd .wh{font-size:calc(13px*var(--fz));color:var(--mut);font-weight:600}
+.caps{color:var(--warn);font-size:calc(13px*var(--fz));font-weight:700;margin-top:6px}
+#tour{position:fixed;inset:0;z-index:75}.tsp{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,10,18,.58),0 0 0 3px var(--acc);transition:all .25s ease;pointer-events:none}.tbx{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px #0005;transition:top .25s,left .25s}.tbx h3{font-size:calc(18px*var(--fz));margin:2px 0 6px}.tbx p{font-size:calc(15px*var(--fz))}.tst{font-size:calc(12px*var(--fz))!important;font-weight:700;color:var(--acct)}.tbn{display:flex;align-items:center;gap:8px;margin-top:14px}.tbn .lnk{margin-inline-end:auto}
+.crq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.crc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);display:grid;gap:4px;transition:background .6s}.crc.up{background:color-mix(in srgb,var(--acc) 14%,var(--card))}.crc.dn{background:color-mix(in srgb,var(--neg) 12%,var(--card))}.crt{display:flex;align-items:center;gap:10px;font-weight:700}.crt small{color:var(--mut);font-weight:600}.cri{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 calc(12px*var(--fz))/1 inherit;flex:none}.crp{font-size:calc(24px*var(--fz));font-weight:800;font-variant-numeric:tabular-nums}.crv{font-size:calc(14px*var(--fz));font-weight:700}.crm{font-size:calc(13px*var(--fz));color:var(--mut)}
+@media(max-width:899px){.cfw{grid-template-columns:1fr}.cfn{position:static;display:flex;overflow-x:auto;padding:6px;gap:6px;scrollbar-width:none}.cfn button{flex:none;min-height:40px;white-space:nowrap}.row{flex-direction:column;align-items:stretch;gap:10px}.rc{justify-content:flex-start}.rc select,.rgw input{width:100%;min-width:0}.rgw{width:100%}.wzd .wr{grid-template-columns:auto 1fr 70px 70px}}
+.pw{position:relative}.pw input{padding-right:52px}.pwv{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:42px;height:38px;border:0;background:none;border-radius:8px;color:var(--mut);display:grid;place-items:center;cursor:pointer}.pwv:hover{color:var(--acct);background:var(--accs)}.pwv[aria-pressed=true]{color:var(--acct)}.pwv:focus-visible{outline:3px solid var(--acc);outline-offset:0}
+.auth{position:fixed;inset:0;z-index:80;background:var(--side);display:grid;place-items:center;padding:20px;overflow:auto}.ab{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;box-shadow:0 20px 60px #0002}.ab .abh{display:flex;align-items:center;gap:12px;margin-bottom:18px}.ab .abh .logo{display:grid}.ab h2{font-size:calc(24px*var(--fz))}.ab .f{margin:12px 0}.ab .bt{margin-top:16px}.ab .bt .btn.pri{flex:1}.ab .lks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:14px}.ab .cod{font:800 calc(26px*var(--fz))/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-align:center;padding:16px;border:2px dashed var(--acc);border-radius:14px;background:var(--accs);color:var(--acct);margin:14px 0;user-select:all}.ab .sm2{font-size:calc(14px*var(--fz));color:var(--mut)}
+</style>
+<section id="config" class="page" hidden>
+<div class="cfw">
+<nav class="cfn" id="cfnav" aria-label="Assuntos das configurações">
+<button type="button" data-sec="conta"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Conta</span></button>
+<button type="button" data-sec="seg"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Segurança e privacidade</span></button>
+<button type="button" data-sec="apar"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Aparência</span></button>
+<button type="button" data-sec="menu"><svg class="ic" aria-hidden="true"><use href="#i-panel-left"/></svg><span>Menu</span></button>
+<button type="button" data-sec="cart"><svg class="ic" aria-hidden="true"><use href="#i-credit-card"/></svg><span>Cartões</span></button>
+<button type="button" data-sec="cats"><svg class="ic" aria-hidden="true"><use href="#i-tags"/></svg><span>Categorias</span></button>
+<button type="button" data-sec="dados"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg><span>Seus dados</span></button>
+<button type="button" data-sec="ajuda"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><span>Ajuda</span></button>
+</nav>
+<div class="cfb" id="cfbody">
+<div class="panel cfs" data-sec="conta"><header class="cfh"><h2>Conta</h2><p>Seus dados de acesso. O usuário é o que você digita para entrar.</p></header>
+<div class="prof"><span class="av" id="cfav" aria-hidden="true"></span><div><b id="cfnm"></b><small id="cfus"></small></div><div class="ac pfa"><button type="button" class="acb" id="cffoto"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>Colocar foto</span></button><button type="button" class="acb n" id="cffx" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Tirar foto</span></button></div></div><p class="hint" id="cfavh" style="margin:0 0 8px">Sem foto, o quadrado do topo do menu mostra as iniciais do seu nome.</p>
+<ul class="il" id="cfdados"></ul>
+<div class="bt"><button class="btn" id="cfed"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Editar dados</button><button class="btn" id="cfpw"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>Trocar senha</button><button class="btn" id="cfrc"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Novo código de recuperação</button></div></div>
+<div class="panel cfs" data-sec="seg" hidden><header class="cfh"><h2>Segurança e privacidade</h2><p>Proteja o acesso e esconda os números quando tiver alguém por perto.</p></header>
+<div class="row"><div class="rt"><b>Bloqueio automático</b><small>Sem mexer no site por esse tempo, ele pede a senha de novo.</small></div><div class="rc"><select id="cfbl" aria-label="Bloqueio automático"><option value="5">Depois de 5 minutos</option><option value="15">Depois de 15 minutos</option><option value="30">Depois de 30 minutos</option><option value="60">Depois de 1 hora</option><option value="0">Nunca</option></select></div></div>
+<div class="row"><div class="rt"><b>Ocultar valores na tela</b><small>Embaça os números. O olho no topo liga e desliga na hora.</small></div><div class="rc"><input type="checkbox" class="tg" id="cfpriv" role="switch" aria-label="Ocultar valores na tela"></div></div>
+<div class="row"><div class="rt"><b>Bloquear agora</b><small>Fecha a tela na hora. Para voltar, só com a senha.</small></div><div class="rc"><button class="btn" id="cflk"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Bloquear</button></div></div>
+<div class="row"><div class="rt"><b>Sair da conta</b><small>Volta para a tela de entrada, onde outra pessoa pode entrar na conta dela.</small></div><div class="rc"><button class="btn" id="cfout"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg>Sair</button></div></div></div>
+<div class="panel cfs" data-sec="apar" hidden><header class="cfh"><h2>Aparência</h2><p>O interruptor no pé do menu troca entre claro e escuro. Aqui ficam as opções completas.</p></header>
+<div class="row"><div class="rt"><b>Modo</b><small>“Igual ao sistema” segue o claro ou escuro do seu aparelho.</small></div><div class="rc"><div class="tm lg" role="group" aria-label="Modo"><button data-mb="light" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Claro</span></button><button data-mb="dark" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Escuro</span></button><button data-mb="auto" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span>Sistema</span></button></div></div></div>
+<h3 class="lyh3" style="margin-top:22px">Layout</h3><div class="row"><div class="rt"><b>Densidade</b><small>Compacta mostra mais coisa na tela, com menos espaço entre os quadros.</small></div><div class="rc"><div class="tm lg" role="group"><button type="button" data-lg="dens:n" aria-pressed="false"><span>Confortável</span></button><button type="button" data-lg="dens:c" aria-pressed="false"><span>Compacta</span></button></div></div></div><div class="row"><div class="rt"><b>Quadros</b><small>O contorno dos quadros e dos cartões de números.</small></div><div class="rc"><div class="tm lg" role="group"><button type="button" data-lg="qd:b" aria-pressed="false"><span>Com borda</span></button><button type="button" data-lg="qd:s" aria-pressed="false"><span>Com sombra</span></button><button type="button" data-lg="qd:p" aria-pressed="false"><span>Planos</span></button></div></div></div><div class="row"><div class="rt"><b>Cantos</b><small>Arredondados ou mais retos.</small></div><div class="rc"><div class="tm lg" role="group"><button type="button" data-lg="cant:r" aria-pressed="false"><span>Arredondados</span></button><button type="button" data-lg="cant:q" aria-pressed="false"><span>Retos</span></button></div></div></div><div class="row"><div class="rt"><b>Largura</b><small>Em telas grandes, usar toda a largura ou manter o conteúdo centralizado.</small></div><div class="rc"><div class="tm lg" role="group"><button type="button" data-lg="larg:l" aria-pressed="false"><span>Limitada</span></button><button type="button" data-lg="larg:t" aria-pressed="false"><span>Tela inteira</span></button></div></div></div>
+<div class="row"><div class="rt"><b>Tamanho da tela</b><small>O sistema detecta a tela e ajusta o layout: no notebook fica mais compacto, no monitor usa mais largura e letras maiores.</small><small id="cftelad" aria-live="polite" style="margin-top:4px"></small></div><div class="rc"><select id="cftela" aria-label="Tamanho da tela"><option value="a">Automático (recomendado)</option><option value="n">Notebook</option><option value="m">Monitor</option><option value="g">Monitor grande</option></select></div></div><div class="row"><div class="rt"><b>Páginas</b><small>Escolha o que aparece em cada página e em que ordem. O mesmo botão fica no topo de cada página.</small></div><div class="rc"><div class="lyp" id="cflay"></div></div></div>
+<div class="row"><div class="rt"><b>Idioma</b><small>O idioma dos textos do controle. Os valores continuam em reais.</small></div><div class="rc"><div class="tm lg" role="group" aria-label="Idioma" id="cflang" translate="no"><button data-lang="pt" lang="pt-BR" aria-pressed="true"><span>Português</span></button><button data-lang="en" lang="en" aria-pressed="false"><span>English</span></button><button data-lang="es" lang="es" aria-pressed="false"><span>Español</span></button></div></div></div>
+<div class="blk"><b>Cor de destaque</b><small>Escolha uma cor e veja a prévia nos dois modos antes de aplicar.</small><div class="pal" id="cfpal" role="radiogroup" aria-label="Cor de destaque"></div><div class="pvs"><div class="pvb l" id="pvl"></div><div class="pvb d" id="pvd"></div></div>
+<div class="bt"><button class="btn pri" id="cfapl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Aplicar esta cor</button><button class="btn" id="cfdes">Descartar</button><span class="mut sm" id="cfpst" aria-live="polite"></span></div></div></div>
+<div class="panel cfs" data-sec="menu" hidden><header class="cfh"><h2>Menu</h2><p>Escolha a ordem das páginas, o tamanho do menu e por onde começar.</p></header>
+<div class="row"><div class="rt"><b>Página ao entrar</b><small>A página que abre logo depois da senha.</small></div><div class="rc"><select id="cfini" aria-label="Página ao entrar"></select></div></div>
+<div class="row"><div class="rt"><b>Largura do menu aberto</b><small>Também dá para arrastar a borda direita do menu.</small></div><div class="rc"><div class="rgw"><input type="range" id="cfsw" min="200" max="360" step="4" aria-label="Largura do menu aberto"><b id="cfswv"></b></div></div></div>
+<div class="row"><div class="rt"><b>Ao recolher o menu</b><small>Recolher deixa mais espaço para os números. Para abrir, é só passar o mouse sobre os ícones.</small></div><div class="rc"><div class="seg" id="cfrh"><label><input type="radio" name="cfrh" value="0">Só os ícones</label><label><input type="radio" name="cfrh" value="1">Esconder tudo</label></div></div></div>
+<div class="blk"><div class="blkh"><div><b>Ordem do menu</b><small id="cfordh">Segure a alça à esquerda e arraste para mudar a ordem. Desligue uma página para tirá-la do menu.</small></div><button class="lnk" id="cfnr">Voltar ao padrão</button></div><ol class="ord" id="cford" aria-describedby="cfordh"></ol><p class="sr" id="cford-live" aria-live="polite"></p></div></div>
+<div class="panel cfs" data-sec="cart" hidden><header class="cfh"><h2>Cartões</h2><p>Os cartões de crédito que você usa. Cada um precisa do dia em que a fatura fecha e do dia em que vence.</p></header>
+<ul class="cdl" id="cfcards"></ul><div class="bt"><button class="btn pri" id="cfnc"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar cartão</button></div></div>
+<div class="panel cfs" data-sec="cats" hidden><header class="cfh"><h2>Categorias</h2><p>As opções que aparecem ao lançar uma receita ou despesa. Toque no × para tirar uma que você não usa.</p></header>
+<div class="g2"><div><h3>Receitas</h3><div class="cl" id="clr"></div><form class="addc" data-t="r"><input placeholder="Nova categoria de receita" aria-label="Nova categoria de receita" maxlength="40"><button class="btn">Adicionar</button></form></div>
+<div><h3>Despesas</h3><div class="cl" id="cld"></div><form class="addc" data-t="d"><input placeholder="Nova categoria de despesa" aria-label="Nova categoria de despesa" maxlength="40"><button class="btn">Adicionar</button></form></div></div></div>
+<div class="panel cfs" data-sec="dados" hidden><header class="cfh"><h2>Seus dados</h2><p id="dtxt">Os lançamentos ficam numa área privada da sua conta do Claude. Cada conta deste controle tem os seus, separados. A cópia de segurança leva os dados da conta aberta agora; no site, ela entra em Configurações, Seus dados, Restaurar uma cópia.</p></header>
+<div class="bt"><button class="btn pri" id="bkd" hidden><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Baixar cópia de segurança</button><label class="btn" id="bkr" hidden><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Restaurar uma cópia<input type="file" id="bkf" accept=".json,application/json" hidden></label><button class="btn" id="csv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Copiar lançamentos do mês (planilha)</button></div><p class="mut sm" id="bkl" hidden style="margin-top:10px"></p></div>
+<div class="panel cfs" data-sec="ajuda" hidden><header class="cfh"><h2>Ajuda</h2><p>Cada página tem um tutorial curto. O botão ? no topo mostra o da página aberta.</p></header>
+<div class="row"><div class="rt"><b>Tutorial nas páginas novas</b><small>Mostra o tutorial na primeira vez que você abre cada página.</small></div><div class="rc"><input type="checkbox" class="tg" id="cftour" role="switch" aria-label="Tutorial nas páginas novas"></div></div>
+<div class="row"><div class="rt"><b>Rever todos os tutoriais</b><small>Os tutoriais voltam a aparecer em cada página.</small></div><div class="rc"><button class="btn" id="cftr"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Rever</button></div></div>
+<div class="row"><div class="rt"><b>Configurar de novo os cartões</b><small>Abre o assistente do primeiro acesso para escolher seus bancos.</small></div><div class="rc"><button class="btn" id="cfwz"><svg class="ic" aria-hidden="true"><use href="#i-credit-card"/></svg>Abrir assistente</button></div></div></div>
+</div></div>
+</section>
+</div>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 24px 70px #0006}
+dialog::backdrop{background:#0a1220a0}dialog form{padding:22px 24px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);padding:3px;gap:3px}.seg label{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;padding:0 8px;text-align:center;line-height:1.2;border-radius:9px;color:var(--mut)}.seg input{position:absolute;opacity:0;width:1px;height:1px}.seg label:has(:checked){background:var(--card);color:var(--acct);box-shadow:0 1px 3px #0003}.seg label:has(:focus-visible){outline:3px solid var(--acc)}
+.ck{display:flex!important;gap:10px;align-items:center;min-height:44px;font-weight:500!important}.ck input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:8px 8px 8px 20px;border-radius:14px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 8px 24px #0004}#toast button{color:var(--bg);background:none;border:1px solid currentColor;border-radius:10px;min-height:38px;padding:0 12px;font-weight:600;cursor:pointer;flex:none}
+
+/* ---------- tamanho da tela ----------
+   O sistema marca a raiz com data-tela (cel, tab, note, mon, gde) conforme a largura da janela,
+   ou conforme a escolha em Configurações > Aparência. --fz multiplica todos os tamanhos de letra. */
+:root{--fz:1}
+[data-tela=note]{--fz:.94}
+[data-tela=gde]{--fz:1.12}
+/* notebook: menos espaço em volta, para caber mais coisa na altura */
+[data-tela=note] claude-header{padding:9px 22px}
+[data-tela=note] .page{padding-inline:22px}
+[data-tela=note]:not(.cmp) .page{padding-top:18px;padding-bottom:56px;gap:14px}
+[data-tela=note]:not(.cmp) .panel,[data-tela=note]:not(.cmp) .cd,[data-tela=note]:not(.cmp) .meta,[data-tela=note]:not(.cmp) .in{padding:16px 18px}
+[data-tela=note]:not(.cmp) .kpis,[data-tela=note]:not(.cmp) .g2,[data-tela=note]:not(.cmp) .cgrid,[data-tela=note]:not(.cmp) .mgrid,[data-tela=note]:not(.cmp) .ins{gap:12px}
+[data-tela=note]:not(.cmp) .kp{padding:12px 16px}
+[data-tela=note].baixa .page{padding-top:14px;gap:12px}
+[data-tela=note].baixa .ph{margin-bottom:8px}
+/* monitor: o conteúdo ocupa mais largura */
+[data-tela=mon]:not(.lwt) .page{max-width:1760px}
+[data-tela=mon] .page{padding-inline:40px}
+[data-tela=mon] claude-header{padding-inline:40px}
+/* monitor grande: mais largura, letras e espaços maiores */
+[data-tela=gde]:not(.lwt) .page{max-width:2240px}
+[data-tela=gde] .page{padding:32px 56px 96px}
+[data-tela=gde] claude-header{padding:16px 56px}
+[data-tela=gde]:not(.cmp) .page{gap:24px}
+[data-tela=gde]:not(.cmp) .panel,[data-tela=gde]:not(.cmp) .cd,[data-tela=gde]:not(.cmp) .meta,[data-tela=gde]:not(.cmp) .in{padding:26px 28px}
+[data-tela=gde]:not(.cmp) .kpis,[data-tela=gde]:not(.cmp) .g2,[data-tela=gde]:not(.cmp) .cgrid,[data-tela=gde]:not(.cmp) .mgrid,[data-tela=gde]:not(.cmp) .ins{gap:20px}
+[data-tela=gde]:not(.cmp) .kp{padding:20px 24px}
+</style>
+<dialog id="dlg"></dialog>
+<div id="tour" hidden><div class="tsp"></div><div class="tbx" role="dialog" aria-modal="true" aria-labelledby="tbt"><p class="tst" id="tst"></p><h3 id="tbt"></h3><p id="ttx"></p><div class="tbn"><button type="button" class="lnk" data-t="sair">Pular tutorial</button><button type="button" class="btn" data-t="ant">Voltar</button><button type="button" class="btn pri" data-t="prox">Próximo</button></div></div></div>
+<div id="auth" class="auth"><div class="ab" id="authb" role="dialog" aria-modal="true" aria-labelledby="authh"><div class="abh"><span class="logo" aria-hidden="true">R$</span><div><h2 id="authh">Controle financeiro</h2><p class="sm2">Carregando…</p></div></div></div></div>
+<div id="toast" role="status" hidden></div>

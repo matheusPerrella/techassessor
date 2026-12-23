@@ -1,0 +1,36 @@
+CONTROLE FINANCEIRO — VERSÃO PARA A HOSPEDAGEM NODE.JS DA HOSTINGER
+====================================================================
+
+O que é: o mesmo sistema do servidor (login, 2FA, dados sincronizados entre
+aparelhos, contas separadas para a família, painel do administrador), adaptado
+para rodar no plano de hospedagem da Hostinger, com o banco MySQL de lá.
+
+Na Hostinger (Sites › Adicionar site › Node.js Apps › enviar arquivo):
+  - Framework: Express
+  - Versão do Node: 22
+  - Arquivo de entrada: server.cjs (a Hostinger carrega o app com require())
+  - Comando de início (se pedir): npm start
+  - Variáveis de ambiente: a Hostinger lê os nomes do .env.example; os valores
+    saem prontos da ferramenta gerar-variaveis.html (botão "Copiar tudo" → "Colar" no hPanel)
+  - Banco: no painel do app, "Conectar um banco de dados" › Hostinger MySQL
+    (ele preenche DATABASE_URL sozinho)
+
+Enquanto faltar alguma variável ou o banco, o site mostra uma página dizendo o que falta.
+Na primeira vez que sobe com tudo certo, o app cria as tabelas sozinho. Depois abra
+https://SEU-DOMINIO/instalar para criar o administrador (pede o SETUP_TOKEN) e
+ligue a verificação em duas etapas. Essa página some depois do primeiro administrador.
+
+Pastas
+  server.cjs     entrada na Hostinger; carrega o server.js
+  server.js      atualiza as tabelas e sobe o site
+  src/           servidor (rotas, segurança, auditoria, banco)
+  public/        telas (o sistema, login, conta, administração)
+  scripts/       conferir auditoria, trocar chave de dados (precisam de terminal)
+  test/          36 testes automáticos (npm test, com MySQL local)
+
+Diferenças em relação à versão de VPS (pasta server/):
+  - banco MySQL/MariaDB em vez de PostgreSQL;
+  - um único usuário de banco (a Hostinger não separa permissões); o registro de
+    auditoria é travado por gatilhos quando o plano permite e sempre conferido por hash;
+  - backup do banco feito pela própria Hostinger (hPanel › Backups);
+  - primeiro administrador criado pela página /instalar, em vez do terminal.

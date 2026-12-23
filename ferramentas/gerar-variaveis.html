@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gerar as variáveis da Hostinger · Controle financeiro</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f6fb,#0d1117);--card:light-dark(#fff,#161b22);--tx:light-dark(#101828,#e6edf3);--mu:light-dark(#526075,#9aa7b5);--bd:light-dark(#d9e2ec,#2b3440);--pri:#1f7ae0;--warn:light-dark(#fff4e5,#3a2a10);--warnbd:light-dark(#f5b046,#8a6420)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p{margin:6px 0}.mu{color:var(--mu)}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-top:16px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;cursor:pointer}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button:disabled{opacity:.5;cursor:default}
+.aviso{background:var(--warn);border:1px solid var(--warnbd);border-radius:10px;padding:12px 14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}td{border-top:1px solid var(--bd);padding:8px 6px;vertical-align:top}
+td.k{font-family:ui-monospace,Consolas,monospace;font-weight:600;white-space:nowrap}td.v{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+td.b{width:1%;white-space:nowrap}.ok{color:#1a7f37;font-weight:600}.hint{font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body><main>
+<h1>Gerar as variáveis da Hostinger</h1>
+<p class="mu">Esta página roda só no seu navegador: nada do que você digita ou gera sai do seu computador. Ela monta os valores para colar em hPanel › Sites › seu site Node.js › Variáveis de ambiente.</p>
+
+<div class="card">
+<h2 style="margin-top:0">1. Endereço do site</h2>
+<label for="dom">Endereço do site (com https://)</label>
+<input id="dom" value="https://financas.techassessor.com.br" autocomplete="off" spellcheck="false">
+<p class="hint">Exatamente como as pessoas vão abrir, sem barra no fim. Ex.: https://techassessor.com.br ou https://financas.techassessor.com.br</p>
+<h2>2. Banco de dados (pule se for usar o assistente da Hostinger)</h2>
+<p class="hint">O caminho mais simples é, depois do primeiro deploy, abrir o painel do app e usar “Conectar um banco de dados” › Hostinger MySQL: ele cria o banco e preenche DATABASE_URL sozinho. Preencha aqui só se você criou o banco à mão.</p>
+<div class="g2">
+<div><label for="db">Nome do banco MySQL</label><input id="db" placeholder="u123456789_financas" autocomplete="off" spellcheck="false"></div>
+<div><label for="us">Usuário do banco</label><input id="us" placeholder="u123456789_cf" autocomplete="off" spellcheck="false"></div>
+</div>
+<label for="pw">Senha do usuário do banco</label>
+<input id="pw" type="password" autocomplete="new-password">
+<p class="hint">É a senha que você definiu ao criar o banco no hPanel (Bancos de dados › Gerenciamento).</p>
+
+<h2>3. E-mail para convites e “esqueci a senha” (opcional agora)</h2>
+<div class="g2">
+<div><label for="em">Caixa de e-mail (remetente)</label><input id="em" placeholder="nao-responda@techassessor.com.br" autocomplete="off" spellcheck="false"></div>
+<div><label for="ep">Senha dessa caixa</label><input id="ep" type="password" autocomplete="new-password"></div>
+</div>
+<label for="sh">Servidor de envio</label>
+<input id="sh" value="smtp.hostinger.com" autocomplete="off" spellcheck="false">
+<p class="hint">Caixa da Hostinger: smtp.hostinger.com. Gmail: smtp.gmail.com com uma “senha de app”. Deixe a caixa em branco para configurar depois.</p>
+<div style="margin-top:16px"><button class="pri" id="gerar" type="button">Gerar as variáveis</button></div>
+</div>
+
+<div class="card" id="saida" hidden>
+<h2 style="margin-top:0">4. Leve para a Hostinger</h2>
+<p class="mu">Jeito rápido: “Copiar tudo” aqui embaixo e, na tela de variáveis de ambiente da Hostinger, use “Colar” (aceita várias linhas NOME=valor de uma vez). Ou copie uma por uma com os botões.</p>
+<table id="tab"></table>
+<div class="aviso"><b>Guarde agora a chave DATA_ENCRYPTION_KEYS</b> num lugar seguro (gerenciador de senhas ou papel guardado). Ela cifra os seus dados financeiros: se ela se perder, ninguém consegue abrir os dados — nem você, nem a Hostinger. O SETUP_TOKEN só serve para criar o primeiro administrador; depois de usar, pode apagar essa variável. Cada vez que esta página abre, ela gera uma chave nova: com o app já instalado, nunca cole “Copiar tudo” de novo; para ligar o e-mail depois, use “Copiar só as linhas de e-mail”.</div>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button id="tudo" type="button">Copiar tudo (formato .env)</button><button id="soemail" type="button">Copiar só as linhas de e-mail</button><button id="nova" type="button">Gerar chaves novas</button></div>
+<p class="hint" id="st"></p>
+</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const b64 = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)); };
+  const codigo = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint8Array(32); crypto.getRandomValues(a); return [...a].map(x => c[x % c.length]).join('').replace(/(.{8})(?!$)/g, '$1-'); };
+  let chave = b64(32), setup = codigo(), linhas = [];
+  function montar() {
+    const dom = $('#dom').value.trim().replace(/\/+$/, ''), db = $('#db').value.trim(), us = $('#us').value.trim(), pw = $('#pw').value;
+    const st = $('#st'); st.textContent = '';
+    if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(dom)) { alert('Confira o endereço: precisa começar com https:// e não pode ter caminho, como https://techassessor.com.br'); return; }
+    if ((db || us || pw) && !(db && us && pw)) { alert('Para o banco, preencha os três campos (nome, usuário e senha) ou deixe os três em branco.'); return; }
+    const em = $('#em').value.trim(), ep = $('#ep').value, sh = $('#sh').value.trim();
+    linhas = [
+      ['NODE_ENV', 'production'],
+      ['APP_ORIGIN', dom],
+      ...(db ? [['DATABASE_URL', `mysql://${encodeURIComponent(us)}:${encodeURIComponent(pw)}@127.0.0.1:3306/${encodeURIComponent(db)}`]] : []),
+      ['DATA_ENCRYPTION_KEYS', 'k1:' + chave],
+      ['DATA_ENCRYPTION_KEY_ID', 'k1'],
+      ['TRUST_PROXY', '1'],
+      ['SETUP_TOKEN', setup],
+      ['ALLOW_SIGNUP', 'false'],
+      ['SESSION_IDLE_MINUTES', '30'],
+    ];
+    if (em && ep) linhas.push(['SMTP_HOST', sh || 'smtp.hostinger.com'], ['SMTP_PORT', '465'], ['SMTP_SECURE', 'true'], ['SMTP_USER', em], ['SMTP_PASS', ep], ['MAIL_FROM', `Controle financeiro <${em}>`], ['ALERT_EMAIL', em]);
+    const t = $('#tab'); t.replaceChildren();
+    for (const [k, v] of linhas) {
+      const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'), c = document.createElement('td');
+      a.className = 'k'; a.textContent = k; b.className = 'v';
+      // senhas aparecem escondidas na tela; o botão copia o valor completo
+      b.textContent = k === 'SMTP_PASS' ? '••••••••' : k === 'DATABASE_URL' ? v.replace(/^(mysql:\/\/[^:]+:)[^@]+@/, '$1••••••@') : v;
+      c.className = 'b';
+      const bc = document.createElement('button'); bc.type = 'button'; bc.textContent = 'Copiar valor';
+      bc.onclick = async () => { await navigator.clipboard.writeText(v); bc.textContent = 'Copiado'; bc.classList.add('ok'); setTimeout(() => { bc.textContent = 'Copiar valor'; bc.classList.remove('ok'); }, 1500); };
+      const bn = document.createElement('button'); bn.type = 'button'; bn.textContent = 'Nome'; bn.style.marginRight = '6px';
+      bn.onclick = async () => { await navigator.clipboard.writeText(k); bn.textContent = 'Copiado'; setTimeout(() => { bn.textContent = 'Nome'; }, 1500); };
+      c.append(bn, bc); tr.append(a, b, c); t.append(tr);
+    }
+    $('#saida').hidden = false; $('#saida').scrollIntoView({behavior: 'smooth'});
+  }
+  $('#gerar').onclick = montar;
+  $('#nova').onclick = () => { if (confirm('Gerar chave e código novos? Só faça isso se ainda NÃO colou os anteriores na Hostinger. Trocar a chave depois que houver dados deixa os dados ilegíveis.')) { chave = b64(32); setup = codigo(); montar(); } };
+  // para ligar o e-mail depois do app já instalado: copia só SMTP_*, MAIL_FROM e ALERT_EMAIL, sem chaves novas
+  $('#soemail').onclick = async () => {
+    const em = linhas.filter(([k]) => /^(SMTP_|MAIL_FROM|ALERT_EMAIL)/.test(k));
+    if (!em.length) { alert('Preencha a caixa de e-mail e a senha dela na parte 3 e clique em Gerar as variáveis.'); return; }
+    await navigator.clipboard.writeText(em.map(([k, v]) => `${k}=${v}`).join('\n') + '\n');
+    $('#st').textContent = 'Copiadas só as linhas de e-mail. Cole nas variáveis do app que já está no ar; a chave de criptografia de lá continua a mesma.';
+  };
+  $('#tudo').onclick = async () => { await navigator.clipboard.writeText(linhas.map(([k, v]) => `${k}=${v}`).join('\n') + '\n'); $('#st').textContent = 'Copiado. Cole num gerenciador de senhas ou num arquivo guardado fora do computador do trabalho, nunca no zip do site.'; };
+})();
+</script>
+</body></html>

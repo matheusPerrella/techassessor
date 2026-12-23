@@ -1,0 +1,67 @@
+
+<style>
+.page{padding:24px clamp(16px,3vw,36px) 72px;max-width:1360px;display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.panel>table,.panel .tw{margin:0 -20px -20px;width:calc(100% + 40px)}.panel .tw table{margin:0;width:100%}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:14px}.ph .sm{font-size:calc(14px*var(--fz))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px}.kl{display:flex;align-items:center;gap:10px;font-size:calc(14px*var(--fz));font-weight:600;color:var(--mut)}.ki{width:34px;height:34px;border-radius:10px;background:var(--accs);color:var(--acct);display:grid;place-items:center}.ki.n{background:var(--negs);color:var(--neg)}.kp b{font-size:calc(clamp(22px,2.3vw,28px)*var(--fz));font-weight:800;line-height:1.2;margin-top:4px}.kp small{color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
+.hero{padding:6px 0 4px}.big{font-size:calc(clamp(28px,3.6vw,42px)*var(--fz));font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}.sub{font-size:calc(17px*var(--fz));color:var(--mut);max-width:70ch;margin-top:10px}
+.cap{font-size:calc(13px*var(--fz));color:var(--mut);margin-top:12px}#imp,#fat{border-color:var(--acc);background:var(--accs)}#dtab tr.fc{cursor:pointer}#dtab tr.fc:hover td{background:var(--accs)}.cd{scroll-margin-top:90px;transition:box-shadow .3s}.cd.hl{box-shadow:0 0 0 3px var(--acc)}.il{list-style:none;padding:0;margin:0}.il li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fz))}.il li>span{flex:1 1 auto;min-width:0}.il b{white-space:nowrap;font-weight:600;flex:none;text-align:right}.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.steps a{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);height:100%}.steps a:hover{border-color:var(--acc);background:var(--accs)}.steps .ki{font-weight:800;flex:none}.steps small{display:block;color:var(--mut);font-size:calc(14px*var(--fz));margin-top:2px}.empty{padding:22px 0;color:var(--mut)}
+.bars .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 7.6em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.bars .r:last-child{border-bottom:0}
+.bar{height:12px;background:var(--soft);position:relative;border-radius:99px}.bar i{display:block;height:100%;max-width:100%;background:var(--acc);border-radius:99px}.bar i.n{background:var(--neg)}.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.list .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.list .it:last-child{border-bottom:0}.dd{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;text-align:center;line-height:1.05;font-weight:800;font-size:calc(17px*var(--fz))}.dd small{display:block;font-weight:600;color:var(--mut)}.it .nm{font-weight:600}.it .nm small{display:block;font-weight:500;color:var(--mut)}
+.alerts{list-style:none;margin:0;padding:0}.alerts li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.alerts li:last-child{border-bottom:0}.alerts .ic{margin-top:2px;color:var(--acc)}.alerts .n .ic{color:var(--neg)}.alerts .w .ic{color:var(--warn)}
+#chw{width:100%}#ch{display:block;width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.tools input{max-width:300px}.tools select{max-width:240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:calc(14px*var(--fz));cursor:pointer;color:var(--mut)}.chips button[aria-pressed=true]{background:var(--accs);border-color:var(--acc);color:var(--acct)}
+.ac{display:flex;justify-content:flex-end;flex-wrap:wrap}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:22px;container-type:inline-size}@container (max-width:600px){.many b{display:none}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp{padding:12px 14px}.kp b{font-size:calc(19px*var(--fz))}.kl{font-size:calc(13px*var(--fz));gap:8px}.ki{width:28px;height:28px}.bars .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.bars .bar{grid-column:1/-1;grid-row:2}}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:calc(13px*var(--fz));color:var(--mut);min-width:0}.cols i{display:block;width:100%;max-width:46px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:2px;margin:4px 0}.cols i.n{background:var(--neg)}.cols i.f{opacity:.45}.cols .on{color:var(--ink);font-weight:700}.cols b{font-size:calc(13px*var(--fz));font-weight:600;color:var(--ink);white-space:nowrap}
+</style>
+<section id="inicio" class="page" hidden>
+<div class="panel" id="start" hidden><h2 class="big" style="font-size:calc(30px*var(--fz))">Bem-vindo ao seu controle financeiro</h2><p class="sub">Em quatro passos o sistema fica pronto. Tudo o que você lançar fica salvo só na sua conta.</p>
+<ol class="steps"><li><a href="#cartoes"><span class="ki">1</span><span><b>Cadastre seus cartões</b><small>Nome do cartão, dia em que a fatura fecha e dia em que vence.</small></span></a></li><li><a href="#receitas"><span class="ki">2</span><span><b>Lance o salário e as contas fixas</b><small>Use “Novo lançamento” e marque “Repetir todo mês”. Streaming e aplicativos ficam em Assinaturas.</small></span></a></li><li><a href="#parcelas"><span class="ki">3</span><span><b>Lance as compras parceladas</b><small>Para as que já estão no meio, escolha “Já estou pagando” e informe a data da compra.</small></span></a></li><li><a href="#orcamento"><span class="ki">4</span><span><b>Defina limites</b><small>Escolha as categorias que quer controlar e quanto pode gastar em cada uma.</small></span></a></li></ol>
+<div style="margin-top:18px"><button class="btn pri" id="startok">Escolher meus cartões</button></div></div>
+<div class="panel" id="imp" hidden><h2 style="font-size:calc(21px*var(--fz))">Os dados da sua planilha estão prontos para entrar</h2><p class="mut" id="impt" style="font-size:calc(15px*var(--fz));margin-top:8px"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="impok"><svg class="ic"><use href="#i-download"/></svg>Ver e importar</button><button class="btn" id="impno">Não quero</button></div></div>
+<div class="panel" id="fat" hidden><h2 style="font-size:calc(21px*var(--fz))" id="fath"></h2><p class="mut" id="fatt" style="font-size:calc(15px*var(--fz));margin-top:8px"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" id="fatok"><svg class="ic"><use href="#i-credit-card"/></svg>Conferir e aplicar</button><button class="btn" id="fatno">Não quero</button></div></div>
+<div class="hero" data-blk="hero"><h2 class="big" id="hl">Carregando seus dados…</h2><p class="sub" id="hsub"></p></div>
+<div class="kpis" id="kpis" data-blk="kpis"></div>
+<div class="panel" data-blk="meses"><div class="ph"><h2><span class="pos">Receitas</span> e <span class="neg">despesas</span> por mês</h2><div class="gro" id="chopt"></div></div><p class="mut sm gsub">Meses futuros aparecem claros: são a previsão com fixos e parcelas já lançados</p><div class="leg" id="chleg" hidden></div><div id="chw"><svg id="ch" role="img" aria-label="Gráfico de receitas e despesas por mês"></svg></div></div>
+<div class="g2" data-blk="catven">
+<div class="panel"><div class="ph"><h2>Despesas por categoria</h2><div class="gro"><span id="catopt"></span><a class="lnk" href="#orcamento">Ver orçamento</a></div></div><div class="bars" id="cats"></div><p class="cap">Compras no cartão entram no mês em que a fatura vence. O traço marca o limite do orçamento.</p></div>
+<div class="panel"><div class="ph"><h2>Vencimentos do mês</h2><a class="lnk" href="#cartoes">Ver faturas</a></div><div class="list" id="venc"></div></div>
+</div>
+<div class="panel" data-blk="avisos"><div class="ph"><h2>Avisos</h2><a class="lnk" href="#insights">Ver insights</a></div><ul class="alerts" id="alerts"></ul></div>
+</section>
+
+<style>
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.in{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--line)}.in.bom{border-top-color:var(--acc)}.in.aten{border-top-color:var(--warn)}.in.alerta{border-top-color:var(--neg)}
+.in header{display:flex;align-items:center;gap:10px}.in header h3{font-size:calc(16px*var(--fz));margin-inline-end:auto}.in .ki{flex:none}
+.iv{font-size:calc(34px*var(--fz));font-weight:800;line-height:1.1;letter-spacing:-.02em}.in p{font-size:calc(15px*var(--fz))}.in .ref{font-size:calc(13px*var(--fz));color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.in .cols{height:110px;padding-top:18px}.in .bars .r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 6.8em;padding:6px 0}
+.split{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--soft)}.split i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:calc(14px*var(--fz))}.leg b{font-weight:700}
+</style>
+<section id="insights" class="page" hidden>
+<p class="sub" data-blk="intro" style="margin-top:0">Cada cartão responde a uma pergunta sobre o seu dinheiro, em linguagem simples. Os números são do mês escolhido no topo.</p>
+<div class="ins" id="ins" data-blk="cards"></div>
+<p class="cap" data-blk="nota">As referências são regras gerais de organização financeira, usadas para comparar. Não são recomendações de investimento.</p>
+</section>
+
+<section id="receitas" class="page" hidden>
+<div class="kpis" id="rk" data-blk="kpis"></div>
+<div class="panel" data-blk="lista"><div class="ph"><h2 id="rt">Receitas do mês</h2><input type="search" id="rq" placeholder="Buscar receita" aria-label="Buscar receita" style="max-width:260px"></div>
+<div class="tw"><table class="stack" id="rtab"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th class="num">Valor</th><th></th></tr></thead><tbody></tbody></table></div></div>
+<div class="panel" data-blk="grafico"><div class="ph"><h2>Receitas nos últimos 6 meses</h2></div><div class="cols" id="r6"></div></div>
+</section>
+
+<section id="despesas" class="page" hidden>
+<div class="kpis" id="dk" data-blk="kpis"></div>
+<div class="panel" data-blk="lista"><div class="ph"><h2 id="dt">Despesas do mês</h2></div>
+<div class="tools"><input type="search" id="dq" placeholder="Buscar descrição ou categoria" aria-label="Buscar despesa"><label class="srt"><span>Ordenar por</span><select id="dsort"></select></label><button class="btn" id="impdes"><svg class="ic"><use href="#i-download"/></svg>Importar</button></div>
+<div class="tw"><table class="stack" id="dtab"><thead></thead><tbody></tbody></table></div></div>
+<p class="cap" data-blk="nota" style="margin:0">As compras no cartão aparecem somadas na fatura de cada cartão, no mês em que ela vence. Clique numa fatura para ver as compras dela na página Cartões.</p>
+</section>

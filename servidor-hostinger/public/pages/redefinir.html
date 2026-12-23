@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nova senha · Controle financeiro</title>
+<link rel="stylesheet" href="/static/fontes.css">
+<link rel="stylesheet" href="/static/paginas.css">
+<script src="/static/comum.js" defer></script>
+<script src="/static/redefinir.js" defer></script>
+</head>
+<body class="auth"><main class="caixa">
+<div class="topo"><span class="logo" aria-hidden="true">R$</span><div><h1 id="titulo">Criar senha nova</h1><p class="sub" id="sub">Escolha uma senha que você não usa em outros sites.</p></div></div>
+<form id="f" novalidate>
+<div class="f"><label for="senha">Nova senha</label><div class="pw"><input id="senha" name="senha" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" required ><button type="button" class="pwv" aria-label="Mostrar senha" aria-pressed="false">Ver</button></div></div>
+<p class="hint">Pelo menos 12 caracteres. Uma frase curta funciona bem.</p>
+<div class="f"><label for="senha2">Repita a nova senha</label><div class="pw"><input id="senha2" name="senha2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" required ><button type="button" class="pwv" aria-label="Mostrar senha" aria-pressed="false">Ver</button></div></div>
+<p class="err" role="alert"></p>
+<div class="bt"><button class="btn pri" type="submit">Salvar senha</button></div>
+</form>
+<p class="aviso bom" id="pronto" role="status" hidden></p>
+<div class="links"><a href="/login">Ir para entrar</a><a href="/esqueci">Pedir outro link</a></div>
+</main></body></html>
